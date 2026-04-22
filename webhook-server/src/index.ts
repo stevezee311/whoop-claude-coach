@@ -15,7 +15,8 @@ import { writeDailyNote } from "./obsidian-writer";
 import type { WebhookEvent } from "./types";
 
 const PORT = Number(process.env.PORT) || 3001;
-const WEBHOOK_SECRET = process.env.WHOOP_WEBHOOK_SECRET || "";
+// Whoop V2: webhook 用 Client Secret 验签（不是独立的 webhook secret）
+const WEBHOOK_SECRET = process.env.WHOOP_CLIENT_SECRET || "";
 
 const app = new Hono();
 
@@ -65,7 +66,7 @@ function verifySignature(
   timestamp: string | undefined
 ): boolean {
   if (!WEBHOOK_SECRET) {
-    console.warn("[webhook] No WHOOP_WEBHOOK_SECRET set, skipping verification");
+    console.warn("[webhook] No WHOOP_CLIENT_SECRET set, skipping verification");
     return true;
   }
   if (!signature || !timestamp) return false;
