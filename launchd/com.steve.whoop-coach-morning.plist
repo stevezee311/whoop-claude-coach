@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Whoop Coach · Morning
+  每日 07:00 触发 trigger-morning.sh
+
+  部署：
+    cp com.steve.whoop-coach-morning.plist ~/Library/LaunchAgents/
+    # 替换路径 + DISCORD_COACH_WEBHOOK_URL
+    launchctl load ~/Library/LaunchAgents/com.steve.whoop-coach-morning.plist
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.steve.whoop-coach-morning</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/steve/Projects/whoop-claude-coach/launchd/trigger-morning.sh</string>
+  </array>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/usr/local/bin:/usr/bin:/bin</string>
+    <key>DISCORD_COACH_WEBHOOK_URL</key>
+    <string>https://discord.com/api/webhooks/XXX/YYY</string>
+  </dict>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/Users/steve/Library/Logs/whoop-coach-morning.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/steve/Library/Logs/whoop-coach-morning.err.log</string>
+</dict>
+</plist>

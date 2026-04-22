@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Whoop Coach · Evening
+  每日 22:00 触发 trigger-evening.sh（周日额外跑 weekly review）
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.steve.whoop-coach-evening</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/steve/Projects/whoop-claude-coach/launchd/trigger-evening.sh</string>
+  </array>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/usr/local/bin:/usr/bin:/bin</string>
+    <key>DISCORD_COACH_WEBHOOK_URL</key>
+    <string>https://discord.com/api/webhooks/XXX/YYY</string>
+  </dict>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>22</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/Users/steve/Library/Logs/whoop-coach-evening.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/steve/Library/Logs/whoop-coach-evening.err.log</string>
+</dict>
+</plist>

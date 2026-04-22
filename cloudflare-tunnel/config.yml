@@ -1,0 +1,12 @@
+# Cloudflare Tunnel 配置样板
+# 放到 ~/.cloudflared/config.yml
+#
+# 把 <TUNNEL_UUID> 替换成你 `cloudflared tunnel create whoop-coach` 时打印出来的 UUID
+
+tunnel: <TUNNEL_UUID>
+credentials-file: /Users/steve/.cloudflared/<TUNNEL_UUID>.json
+
+ingress:
+  - hostname: whoop.yourdomain.com
+    service: http://localhost:3001
+  - service: http_status:404
